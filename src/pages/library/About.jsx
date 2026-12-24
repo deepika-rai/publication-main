@@ -70,7 +70,7 @@ const AboutPanel = () => (
       </p> */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <StatCard value="1,20,000" label="Books & Volumes" icon="📖" />
-        <StatCard value="21,000" label="Rare Manuscripts" icon="📜" />
+        <StatCard value="28,000" label="Rare Manuscripts" icon="📜" />
         <StatCard value="12,261" label="Digitized collections" icon="🏢" />
         <StatCard value="5,000" label="Oriental Collection" icon="🏢" />
       </div>
@@ -147,7 +147,7 @@ const VisionPanel = () => (
       <p className="text-white text-[14px] leading-relaxed mb-3">The Library’s mission is to provide comprehensive resources and services in support of the researcher and the staff of ASI. To fulfill this mission, CAL commits to</p>
       <ul className="space-y-3">
         {[
-          'TUnderstand the research needs of its users.',
+          'Understand the research needs of its users.',
           'Build collection and create tools to support research.',
           'Provide access to use local and external information resources.',
           'Ensure the preservation and long- lasting availability of the library collection and resources.',

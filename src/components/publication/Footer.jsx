@@ -1,4 +1,4 @@
-import { assets, footerLinks } from "../assets/assets";
+import { assets, footerLinks } from "../../assets/assets";
 import { Link } from "react-router-dom";
 const Footer = () => {
   return (

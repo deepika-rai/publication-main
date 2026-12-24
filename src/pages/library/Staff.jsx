@@ -51,7 +51,7 @@ const StaffCard2 = ({ name, img, designation }) => (
 
 /* ─── Staff data ──────────────────────────────────────────────── */
 const STAFF_GROUPS = [
-  { name: 'Shri ', img: libassets.staff8, designation: 'Assistant Library & Information Officer' },
+  { name: 'Shri Pramod Kumar Singh', img: libassets.staff8, designation: 'Assistant Library & Information Officer' },
   { name: 'Shri Balram Singh', img: libassets.staff1, designation: 'Assistant Library & Information Officer' },
   { name: 'Shri Saurabh Sharma', img: libassets.staff7, designation: 'Assistant Library & Information Officer' },
   { name: 'Ms. Garima Singh', img: libassets.staff6, designation: 'Multi Tasking Staff' },

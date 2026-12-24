@@ -354,7 +354,7 @@ const LibraryHome = () => (
         <div className="max-w-3xl">
           <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4 drop-shadow-lg">
             Welcome to ASI Library <br className="hidden md:block" />
-            <span className="text-[#F5A973]"> A Gateway to Knowledge & Discovery</span>
+            <span className="text-[#F5A973]"> Your Gateway to Knowledge</span>
           </h1>
           <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed">
             Your trusted space for learning, research, and knowledge.
@@ -367,12 +367,12 @@ const LibraryHome = () => (
             >
               Join Us Now!
             </a>
-            <a
+            {/* <a
               href="/library/contact"
               className="border border-white/70 hover:bg-white/10 text-white px-8 py-3 rounded font-semibold text-sm transition-colors"
             >
               Contact Us
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

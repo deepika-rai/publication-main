@@ -301,7 +301,7 @@ export default function Rules() {
                     <Icon size={20} />
                   </span>
                   <h2 className="text-[17px] font-bold text-gray-800 leading-snug">
-                    <span className="text-gray-400 tabular-nums mr-1.5">{num}.</span>
+                    <span className=" tabular-nums mr-1.5">{num}.</span>
                     {title}
                   </h2>
                 </header>

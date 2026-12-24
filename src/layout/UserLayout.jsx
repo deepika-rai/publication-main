@@ -1,5 +1,5 @@
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/publication/Navbar';
+import Footer from '../components/publication/Footer';
 import { Outlet } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import Login from '../components/Login';
