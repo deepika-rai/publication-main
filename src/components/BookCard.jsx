@@ -1,18 +1,26 @@
 import React from "react";
 import { assets } from "../assets/assets";
 import { useAppContext } from "../context/AppContext";
+import { getBookToken } from "../utils/bookToken";
+import toast from "react-hot-toast";
 const baseURL = import.meta.env.VITE_BACKEND_URL;
 
 const BookCard = ({ book }) => {
     const { currency, addToCart, removeFromCart, cartItems, navigate } = useAppContext();
-    //  console.log("paid book card========>",book)
+
+    const handleOpen = async () => {
+        try {
+            const token = await getBookToken(book.id);
+            navigate(`/books/${token}`);
+            window.scrollTo(0, 0);
+        } catch {
+            toast.error("Could not open book. Please try again.");
+        }
+    };
 
     return book && (
         <div 
-            onClick={() => { 
-                navigate(`/books/${book.id}`); 
-                window.scrollTo(0, 0); 
-            }} 
+            onClick={handleOpen}
             className="rounded-lg overflow-hidden bg-white shadow-lg min-w-[200px] max-w-[246px] w-full cursor-pointer group-hover:scale-110 transition-transform duration-300"
         >
             {/* Book Image with Hover Effect */}

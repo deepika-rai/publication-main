@@ -1,50 +1,49 @@
-import React from 'react'
+import React from 'react';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { toast } from 'react-hot-toast';
 
 const Login = () => {
-  const { setShowUserLogin, setUser, axios, navigate, showUserLogin } = useAppContext();
+  const { setShowUserLogin, setUser, axios, navigate } = useAppContext();
 
   const [state, setState] = React.useState("login");
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
-
+    setLoading(true);
     try {
-      const { data } = await axios.post(`/api/user/${state}`,
-      {
-        name,
-        email,
-        password
-      },
-      {
-        withCredentials: true
-      }
-    );
+      const { data } = await axios.post(
+        `/api/user/${state}`,
+        { name, email, password },
+        { withCredentials: true }
+      );
 
       if (data.success) {
-        localStorage.setItem("userToken", data.token);
         setUser(data.user);
         setShowUserLogin(false);
-        navigate('/');
       } else {
         toast.error(data.message);
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
- 
+  const handleForgotPassword = () => {
+    setShowUserLogin(false);
+    navigate('/forgot-password');
+  };
 
   return (
     <div
       onClick={() => setShowUserLogin(false)}
-      className='fixed top-0 bottom-0 left-0 right-0 z-30 flex items-center text-sm text-gray-600 bg-black/50'
+      className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 text-sm text-gray-600"
     >
       <form
         onSubmit={onSubmitHandler}
@@ -52,11 +51,12 @@ const Login = () => {
         className="flex flex-col gap-4 m-auto items-start p-6 w-80 sm:w-[352px] rounded-lg shadow-xl border border-gray-200 bg-white"
       >
         <div className="flex justify-center w-full">
-          <img src={assets.logo} alt="logo" className='w-48 mb-1' />
+          <img src={assets.logo} alt="logo" className="w-48 mb-1" />
         </div>
 
         <p className="text-2xl font-medium text-center w-full">
-          <span className="text-primary">User</span> {state === "login" ? "Login" : "Sign Up"}
+          <span className="text-primary">User</span>{" "}
+          {state === "login" ? "Login" : "Sign Up"}
         </p>
 
         {state === "register" && (
@@ -65,7 +65,7 @@ const Login = () => {
             <input
               onChange={(e) => setName(e.target.value)}
               value={name}
-              placeholder="type here"
+              placeholder="Your full name"
               className="border border-gray-200 rounded w-full p-2 mt-1 outline-primary"
               type="text"
               required
@@ -78,7 +78,7 @@ const Login = () => {
           <input
             onChange={(e) => setEmail(e.target.value)}
             value={email}
-            placeholder="type here"
+            placeholder="you@example.com"
             className="border border-gray-200 rounded w-full p-2 mt-1 outline-primary"
             type="email"
             required
@@ -86,11 +86,22 @@ const Login = () => {
         </div>
 
         <div className="w-full">
-          <p>Password</p>
+          <div className="flex justify-between items-center">
+            <p>Password</p>
+            {state === "login" && (
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                className="text-xs text-primary hover:underline cursor-pointer"
+              >
+                Forgot Password?
+              </button>
+            )}
+          </div>
           <input
             onChange={(e) => setPassword(e.target.value)}
             value={password}
-            placeholder="type here"
+            placeholder="••••••••"
             className="border border-gray-200 rounded w-full p-2 mt-1 outline-primary"
             type="password"
             required
@@ -99,22 +110,37 @@ const Login = () => {
 
         {state === "register" ? (
           <p className="text-center w-full">
-            Already have account?{" "}
-            <span onClick={() => setState("login")} className="text-primary cursor-pointer">
-              Click here
+            Already have an account?{" "}
+            <span
+              onClick={() => setState("login")}
+              className="text-primary cursor-pointer hover:underline"
+            >
+              Log in
             </span>
           </p>
         ) : (
           <p className="text-center w-full">
-            Create an account?{" "}
-            <span onClick={() => setState("register")} className="text-primary cursor-pointer">
-              Click here
+            Don't have an account?{" "}
+            <span
+              onClick={() => setState("register")}
+              className="text-primary cursor-pointer hover:underline"
+            >
+              Sign up
             </span>
           </p>
         )}
 
-        <button className="bg-primary hover:bg-primary-dull transition-all text-white w-full py-2 rounded-md cursor-pointer">
-          {state === "register" ? "Create Account" : "Login"}
+        <button
+          disabled={loading}
+          className="bg-primary hover:bg-primary-dull transition-all text-white w-full py-2 rounded-md cursor-pointer disabled:opacity-60"
+        >
+          {loading
+            ? state === "register"
+              ? "Creating…"
+              : "Logging in…"
+            : state === "register"
+            ? "Create Account"
+            : "Login"}
         </button>
       </form>
     </div>

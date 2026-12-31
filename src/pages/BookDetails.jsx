@@ -10,22 +10,18 @@ const baseURL = import.meta.env.VITE_BACKEND_URL;
 const BookDetails = () => {
 
     const { navigate, currency, addToCart } = useAppContext()
-    const { id } = useParams()
+    // `id` in the URL is an AES-encrypted token — the real DB id never appears in the URL
+    const { id: token } = useParams()
     const [relatedBooks, setRelatedBooks] = useState([]);
     const [thumbnail, setThumbnail] = useState(null);
     const [books, setBooks] = useState([])
-    // const [book, setBook] = useState([])
     const [book, setBook] = useState({ image: [] })
 
-
-    console.log("book detail id======>", id)
-
-    // Fetch Book by Id
+    // Fetch Book by encrypted token
     const fetchBook = async () => {
         try {
-            const { data } = await axios.get(`/api/book/bookDetail/${id}`)
+            const { data } = await axios.get(`/api/book/bookDetail/${token}`)
             if (data.success) {
-                console.log("fetchBook data======>", data)
                 setBook(data.book)
                 if (data.book?.image?.length) {
                     setThumbnail(`${baseURL}${data.book.image[0]}`);

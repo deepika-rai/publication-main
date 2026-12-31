@@ -2,6 +2,8 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '../../context/AppContext';
 import { assets } from '../../assets/assets';
+import { getBookToken } from '../../utils/bookToken';
+import toast from 'react-hot-toast';
 
 const baseURL = import.meta.env.VITE_BACKEND_URL;
 
@@ -23,9 +25,19 @@ const StarRating = ({ rating = 4 }) => (
 const PaidBookCard = ({ book }) => {
   const { currency, addToCart, removeFromCart, cartItems, navigate } = useAppContext();
 
+  const handleOpen = async () => {
+    try {
+      const token = await getBookToken(book.id);
+      navigate(`/books/${token}`);
+      window.scrollTo(0, 0);
+    } catch {
+      toast.error("Could not open book. Please try again.");
+    }
+  };
+
   return (
     <div
-      onClick={() => { navigate(`/books/${book.id}`); window.scrollTo(0, 0); }}
+      onClick={handleOpen}
       className="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {/* cover */}
@@ -86,9 +98,19 @@ const PaidBookCard = ({ book }) => {
 const FreeBookCard = ({ book }) => {
   const { navigate } = useAppContext();
 
+  const handleOpen = async () => {
+    try {
+      const token = await getBookToken(book.id);
+      navigate(`/book-reader/${token}`);
+      window.scrollTo(0, 0);
+    } catch {
+      toast.error("Could not open book. Please try again.");
+    }
+  };
+
   return (
     <div
-      onClick={() => { navigate(`/book-reader/${book.id}`); window.scrollTo(0, 0); }}
+      onClick={handleOpen}
       className="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {/* cover */}
@@ -456,10 +478,22 @@ const LibraryBooks = () => {
                   {filteredBooks.map((book) => (
                     <div
                       key={book.id}
-                      onClick={() => {
-                        book.isPaid === false
-                          ? navigate(`/book-reader/${book.id}`)
-                          : navigate(`/books/${book.id}`);
+                      onClick={async () => {
+                        if (book.isPaid === false) {
+                          try {
+                            const token = await getBookToken(book.id);
+                            navigate(`/book-reader/${token}`);
+                          } catch {
+                            toast.error("Could not open book. Please try again.");
+                          }
+                        } else {
+                          try {
+                            const token = await getBookToken(book.id);
+                            navigate(`/books/${token}`);
+                          } catch {
+                            toast.error("Could not open book. Please try again.");
+                          }
+                        }
                         window.scrollTo(0, 0);
                       }}
                       className="group bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex items-center gap-4 cursor-pointer hover:shadow-md hover:border-[#E2691E]/20 transition-all duration-200"

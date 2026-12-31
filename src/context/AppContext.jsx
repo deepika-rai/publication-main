@@ -34,7 +34,14 @@ export const AppContextProvider = ({ children }) => {
                     setCartItems(data.user.cartItems);
                 }
             } else {
-                setUser(null);
+                // Session expired on another device
+                if (data.sessionExpired) {
+                    setUser(null);
+                    setCartItems({});
+                    toast.error("You have been logged in from another device. Please log in again.");
+                } else {
+                    setUser(null);
+                }
             }
         } catch (error) {
             setUser(null);
@@ -167,6 +174,29 @@ export const AppContextProvider = ({ children }) => {
         fetchBooks()
         fetchBookCategory()
     }, [])
+
+    // Global axios interceptor — auto-logout when session is killed on another device
+    useEffect(() => {
+        const interceptor = axios.interceptors.response.use(
+            (response) => {
+                if (response.data?.sessionExpired) {
+                    setUser(null);
+                    setCartItems({});
+                    toast.error("You have been logged in from another device. Please log in again.");
+                }
+                return response;
+            },
+            (error) => {
+                if (error.response?.status === 401 && error.response?.data?.sessionExpired) {
+                    setUser(null);
+                    setCartItems({});
+                    toast.error("Session expired. Please log in again.");
+                }
+                return Promise.reject(error);
+            }
+        );
+        return () => axios.interceptors.response.eject(interceptor);
+    }, []);
 
     // Update Database Cart Items
     useEffect(() => {

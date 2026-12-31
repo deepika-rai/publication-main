@@ -1,11 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { assets } from "../assets/assets";
 import { useAppContext } from "../context/AppContext";
+import { getBookToken } from "../utils/bookToken";
+import toast from "react-hot-toast";
 const baseURL = import.meta.env.VITE_BACKEND_URL;
 
 const FreeBookCard = ({ book }) => {
     const { currency, navigate } = useAppContext();
     const [pdf, setPdf] = useState([])
+
+    const handleOpen = async () => {
+        try {
+            const token = await getBookToken(book.id);
+            navigate(`/book-reader/${token}`);
+            window.scrollTo(0, 0);
+        } catch {
+            toast.error("Could not open book. Please try again.");
+        }
+    };
 
     // Fetch Book by Id
     // const fetchBookPdf = async () => {
@@ -32,10 +44,7 @@ const FreeBookCard = ({ book }) => {
             //     window.open(`${baseURL}/api/book/pdf/${book.id}`, '_blank');
             // }}
 
-            onClick={() => { 
-                navigate(`/book-reader/${book.id}`); 
-                window.scrollTo(0, 0); 
-            }} 
+            onClick={handleOpen}
 
             className="rounded-lg overflow-hidden bg-white shadow-lg min-w-[200px] max-w-[246px] w-full cursor-pointer group-hover:scale-110 transition-transform duration-300"
         >

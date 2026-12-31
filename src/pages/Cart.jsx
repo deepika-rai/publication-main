@@ -25,22 +25,7 @@ const Cart = () => {
 
 
     const placeOrder = async () => {
-        navigate("/maintenance");
-        return;
-        try {
-            const { data } = await axios.post('/api/order/stripe', {
-                userId: user.id,
-                items: cartArray.map(item => ({ book: item.id, quantity: item.quantity }))
-            })
-
-            if (data.success) {
-                window.location.replace(data.url)
-            } else {
-                toast.error(data.message)
-            }
-        } catch (error) {
-            toast.error(error.message)
-        }
+        navigate("/checkout");
     }
 
     useEffect(() => {

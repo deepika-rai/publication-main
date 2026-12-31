@@ -5,7 +5,8 @@ import axios from "axios";
 const baseURL = import.meta.env.VITE_BACKEND_URL;
 
 const BookViewer = () => {
-    const { id } = useParams()
+    // `id` in the URL is an AES-encrypted token — the real DB id never appears here
+    const { id: token } = useParams()
     const [book, setBook] = useState({ image: [] })
     const [readerPages, setReaderPages] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
@@ -20,7 +21,7 @@ const BookViewer = () => {
 
     const fetchBook = useCallback(async () => {
         try {
-            const { data } = await axios.get(`/api/book/bookReader/${id}`)
+            const { data } = await axios.get(`/api/book/bookReader/${token}`)
             if (data.success) {
                 setBook(data.book)
             } else {
@@ -29,7 +30,7 @@ const BookViewer = () => {
         } catch (error) {
             toast.error(error.message)
         }
-    }, [id])
+    }, [token])
 
     const normalizePageImage = (page) => {
         if (typeof page === "string") return page;
@@ -58,7 +59,7 @@ const BookViewer = () => {
         try {
             setIsLoadingPages(true);
             const { data } = await axios.post("/api/book/getbookPages", {
-                bookId: id,
+                bookToken: token,
                 pages: requestedPageNos,
             })
             if (data.success) {
@@ -93,7 +94,7 @@ const BookViewer = () => {
         } finally {
             setIsLoadingPages(false);
         }
-    }, [id]);
+    }, [token]);
 
     useEffect(() => {
         fetchBook()

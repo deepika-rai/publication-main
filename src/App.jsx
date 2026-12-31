@@ -19,6 +19,9 @@ import BookCategory from './pages/BookCategory';
 import BookDetails from './pages/BookDetails';
 import BookReader from './pages/BookReader';
 import BookViewer from './pages/BookViewer';
+import Checkout from './pages/Checkout';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import AddAddress from './pages/AddAddress';
 import MyOrders from './pages/MyOrders';
 import MyBooks from './pages/MyBooks';
@@ -179,6 +182,9 @@ const App = () => {
         <Route path="books/:slug/:id" element={<BookCategory />} />
         <Route path="books/:id" element={<BookDetails />} />
         <Route path="book-reader/:id" element={<BookReader />} />
+        <Route path="checkout" element={<Checkout />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
         <Route path="contact" element={<Contact />} />
         <Route path="about" element={<About />} />
         <Route path="loader" element={<Loading />} />
